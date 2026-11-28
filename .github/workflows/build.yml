@@ -35,7 +35,7 @@ jobs:
       - name: Extraire le projet
         run: |
           mkdir projet
-          unzip -q LAETITIA_Objectif_DGFiP_Android_1500_questions.zip -d projet
+          unzip -q LAETITIA_Objectif_DGFiP_Android_v2_avec_logo(3).zip -d projet
           APP_GRADLE=$(find projet -path '*/app/build.gradle' -print -quit)
           if [ -z "$APP_GRADLE" ]; then
             echo "Projet Android introuvable"
