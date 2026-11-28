@@ -1,3 +1,4 @@
+
 name: Fabriquer APK Android
 
 on:
@@ -10,7 +11,6 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
       - name: Recuperer les fichiers
         uses: actions/checkout@v4
@@ -28,8 +28,6 @@ jobs:
 
       - name: Installer Android SDK
         uses: android-actions/setup-android@v4
-        with:
-          packages: ''
 
       - name: Installer Android 35
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
@@ -37,7 +35,7 @@ jobs:
       - name: Extraire le projet
         run: |
           mkdir projet
-       unzip -q LAETITIA_Objectif_DGFiP_Android_v2.zip -d projet   
+          unzip -q LAETITIA_Objectif_DGFiP_Android_v2.zip -d projet
           APP_GRADLE=$(find projet -path '*/app/build.gradle' -print -quit)
           if [ -z "$APP_GRADLE" ]; then
             echo "Projet Android introuvable"
