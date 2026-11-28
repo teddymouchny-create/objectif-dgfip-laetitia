@@ -1,4 +1,3 @@
-
 name: Fabriquer APK Android
 
 on:
@@ -27,10 +26,13 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Installer les composants Android
-        run: |
-          yes | sdkmanager --licenses
-          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Installer Android SDK
+        uses: android-actions/setup-android@v4
+        with:
+          packages: ''
+
+      - name: Installer Android 35
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
       - name: Extraire le projet
         run: |
