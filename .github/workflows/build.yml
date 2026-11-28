@@ -35,7 +35,7 @@ jobs:
       - name: Extraire le projet
         run: |
           mkdir projet
-          unzip -q LAETITIA_Objectif_DGFiP_Android_v2.zip -d projet
+          unzip -q LAETITIA_Objectif_DGFiP_Android_v2_avec_logo.zip -d projet
           APP_GRADLE=$(find projet -path '*/app/build.gradle' -print -quit)
           if [ -z "$APP_GRADLE" ]; then
             echo "Projet Android introuvable"
@@ -50,6 +50,6 @@ jobs:
       - name: Recuperer APK
         uses: actions/upload-artifact@v4
         with:
-          name: APK-Laetitia
+          name: APK-Laetitia-Logo
           path: projet/**/app/build/outputs/apk/debug/app-debug.apk
           
