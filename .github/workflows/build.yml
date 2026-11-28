@@ -1,0 +1,58 @@
+
+name: Fabriquer APK Android
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '**.zip'
+      - '.github/workflows/build.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Recuperer les fichiers
+        uses: actions/checkout@v4
+
+      - name: Installer Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Installer Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Installer Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Installer Android 35
+        run: |
+          yes | sdkmanager --licenses
+          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Extraire le projet
+        run: |
+          mkdir projet
+          unzip -q *.zip -d projet
+          APP_GRADLE=$(find projet -path '*/app/build.gradle' -print -quit)
+          if [ -z "$APP_GRADLE" ]; then
+            echo "Projet Android introuvable"
+            exit 1
+          fi
+          PROJECT_DIR=$(dirname "$(dirname "$APP_GRADLE")")
+          echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
+
+      - name: Construire APK
+        run: gradle -p "$PROJECT_DIR" assembleDebug
+
+      - name: Recuperer APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: APK-Laetitia
+          path: projet/**/app/build/outputs/apk/debug/app-debug.apk
+          
