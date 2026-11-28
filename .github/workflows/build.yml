@@ -31,11 +31,11 @@ jobs:
 
       - name: Installer Android 35
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
-
+        
       - name: Extraire le projet
         run: |
           mkdir projet
-          unzip -q LAETITIA_Objectif_DGFiP_Android_v2_avec_logo(3).zip -d projet
+          unzip -q "LAETITIA_Objectif_DGFiP_Android_v2_avec_logo(3).zip" -d projet
           APP_GRADLE=$(find projet -path '*/app/build.gradle' -print -quit)
           if [ -z "$APP_GRADLE" ]; then
             echo "Projet Android introuvable"
@@ -43,6 +43,7 @@ jobs:
           fi
           PROJECT_DIR=$(dirname "$(dirname "$APP_GRADLE")")
           echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
+
 
       - name: Construire APK
         run: gradle -p "$PROJECT_DIR" assembleDebug
